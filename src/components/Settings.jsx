@@ -60,7 +60,7 @@ export default function Settings() {
 
         {/* Column headers */}
         <div style={{
-          display: 'grid', gridTemplateColumns: '1fr 100px 100px 100px',
+          display: 'grid', gridTemplateColumns: '1fr 100px 100px 100px 100px',
           padding: '10px 24px',
           background: 'transparent', borderBottom: '1px solid rgba(26,26,26,0.12)',
           fontSize: 12, fontWeight: 600, letterSpacing: '0.08em',
@@ -70,19 +70,19 @@ export default function Settings() {
           <span style={{ textAlign: 'center' }}>Entitlement</span>
           <span style={{ textAlign: 'center' }}>Carry-fwd</span>
           <span style={{ textAlign: 'center' }}>Used</span>
+          <span style={{ textAlign: 'center' }}>Remaining</span>
         </div>
 
         {TYPES.map((t, idx) => {
           const s = leaves[t];
           return (
             <div key={t} style={{
-              display: 'grid', gridTemplateColumns: '1fr 100px 100px 100px',
+              display: 'grid', gridTemplateColumns: '1fr 100px 100px 100px 100px',
               padding: '14px 24px', gap: 10, alignItems: 'center',
               borderBottom: idx < TYPES.length - 1 ? '1px solid rgba(26,26,26,0.1)' : 'none',
             }}>
               <div>
-                <div style={{ fontSize: 14, fontWeight: 500, color: s.color }}>{s.label}</div>
-                <div style={{ fontSize: 14, color: '#5A574E', marginTop: 2 }}>{fmt(remaining(t))} days remaining</div>
+                <div style={{ fontSize: 14, fontWeight: 500, color: '#1A1A1A' }}>{s.label}</div>
               </div>
               <input
                 type="number" min="0" step="1"
@@ -105,6 +105,12 @@ export default function Settings() {
                 disabled={locked}
                 style={inputStyle()}
               />
+              <div style={{
+                textAlign: 'center', fontSize: 14, fontWeight: 500,
+                color: '#1A1A1A', fontFamily: "'Bitter', Georgia, serif",
+              }}>
+                {fmt(remaining(t))}
+              </div>
             </div>
           );
         })}
