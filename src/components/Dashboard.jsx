@@ -7,8 +7,9 @@ import GmailPanel from './GmailPanel';
 import { Reveal } from './FluidReveal';
 
 const sectionLabel = {
-  fontSize: 12, fontWeight: 600, letterSpacing: '0.1em',
-  textTransform: 'uppercase', color: '#5A574E', marginBottom: 20,
+  fontFamily: "'JetBrains Mono', monospace",
+  fontSize: 10, fontWeight: 600, letterSpacing: '0.1em',
+  textTransform: 'uppercase', color: '#9A9690', marginBottom: 20,
 };
 
 export default function Dashboard() {
@@ -32,13 +33,14 @@ export default function Dashboard() {
 
       <Reveal delay={0.05} style={{ marginTop: 56 }}><p style={sectionLabel}>Manage</p></Reveal>
       <Reveal delay={0.1}>
-        <div style={{ display: 'flex', gap: 0, border: '1px solid #1A1A1A', width: 'fit-content', marginBottom: 24 }}>
+        <div style={{ display: 'flex', gap: 0, border: '1px solid #1A1A1A', width: 'fit-content', marginBottom: 24, boxShadow: '3px 3px 0px 0px #1A1A1A' }}>
           {[['log', 'Activity log'], ['settings', 'Settings']].map(([id, lbl], i) => (
             <button key={id} onClick={() => setTab(id)} style={{
-              fontSize: 14, fontWeight: 500, padding: '8px 20px',
+              fontFamily: "'JetBrains Mono', monospace",
+              fontSize: 12, fontWeight: 500, padding: '8px 20px',
               border: 'none',
               borderLeft: i > 0 ? '1px solid #1A1A1A' : 'none',
-              background: tab === id ? '#1A1A1A' : 'transparent',
+              background: tab === id ? '#1A3B5C' : 'transparent',
               color: tab === id ? '#fff' : '#5A574E',
               cursor: 'pointer', transition: 'all 0.15s',
             }}>{lbl}</button>

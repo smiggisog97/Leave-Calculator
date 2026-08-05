@@ -16,11 +16,17 @@ export default function Nav() {
   const navItems = (
     <>
       <a href="#dashboard" onClick={() => setMenuOpen(false)} style={{
-        fontSize: 14, fontWeight: 500, padding: '7px 16px',
-        borderRadius: 9999, border: '1px solid rgba(26,26,26,0.2)',
+        fontFamily: "'JetBrains Mono', monospace",
+        fontSize: 12, fontWeight: 500, padding: '7px 16px',
+        borderRadius: 9999, border: '1px solid #1A1A1A',
         background: 'transparent', color: '#1A1A1A',
-        textDecoration: 'none', transition: 'background 0.2s',
-      }}>Dashboard ↓</a>
+        textDecoration: 'none',
+        boxShadow: '2px 2px 0px 0px #1A1A1A',
+        transition: 'box-shadow 0.15s, transform 0.15s',
+      }}
+        onMouseEnter={e => { e.currentTarget.style.boxShadow = '0px 0px 0px 0px #1A1A1A'; e.currentTarget.style.transform = 'translate(2px,2px)'; }}
+        onMouseLeave={e => { e.currentTarget.style.boxShadow = '2px 2px 0px 0px #1A1A1A'; e.currentTarget.style.transform = 'translate(0,0)'; }}
+      >Dashboard ↓</a>
     </>
   );
 
@@ -30,7 +36,7 @@ export default function Nav() {
         position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100,
         height: 60,
         display: 'flex', alignItems: 'center', justifyContent: 'center',
-        background: scrolled || menuOpen ? 'rgba(250,248,244,0.96)' : 'transparent',
+        background: scrolled || menuOpen ? 'rgba(244,241,235,0.96)' : 'transparent',
         borderBottom: scrolled || menuOpen ? '1px solid #1A1A1A' : '1px solid transparent',
         backdropFilter: scrolled || menuOpen ? 'blur(12px)' : 'none',
         transition: 'background 0.3s, border-color 0.3s',
@@ -39,13 +45,14 @@ export default function Nav() {
           {/* Left */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <img src="/nav-logo.svg" alt="logo" style={{ width: 30, height: 30, display: 'block' }}/>
-            <span style={{ fontSize: 14, fontWeight: 500, color: '#1A1A1A', letterSpacing: '-0.01em' }}>
+            <span style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, fontWeight: 700, color: '#1A1A1A', letterSpacing: '-0.02em', textTransform: 'uppercase' }}>
               Muhid Leave Calculator
             </span>
             <span style={{
-              fontSize: 12, padding: '4px 10px', borderRadius: 9999,
-              border: '1px solid rgba(26,26,26,0.14)', background: '#FAF8F4',
-              color: '#5A574E',
+              fontFamily: "'JetBrains Mono', monospace",
+              fontSize: 11, padding: '4px 10px', borderRadius: 9999,
+              border: '1px solid #1A1A1A', background: '#F4F1EB',
+              color: '#1A1A1A',
             }}>2026</span>
           </div>
 
@@ -86,7 +93,7 @@ export default function Nav() {
       {isMobile && menuOpen && (
         <div style={{
           position: 'fixed', top: 60, left: 0, right: 0, zIndex: 99,
-          background: 'rgba(250,248,244,0.97)', backdropFilter: 'blur(12px)',
+          background: 'rgba(244,241,235,0.97)', backdropFilter: 'blur(12px)',
           borderBottom: '1px solid #1A1A1A',
           padding: '20px 24px',
           display: 'flex', flexDirection: 'column', gap: 12,

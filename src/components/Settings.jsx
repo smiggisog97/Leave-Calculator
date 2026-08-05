@@ -11,7 +11,8 @@ export default function Settings() {
   const fmt = n => Math.round(n * 10) / 10;
 
   const inputStyle = (extra = {}) => ({
-    textAlign: 'center', borderRadius: 9999, padding: '7px 10px', fontSize: 14,
+    textAlign: 'center', borderRadius: 0, padding: '7px 10px',
+    fontFamily: "'JetBrains Mono', monospace", fontSize: 13,
     opacity: locked ? 0.4 : 1,
     cursor: locked ? 'not-allowed' : 'text',
     pointerEvents: locked ? 'none' : 'auto',
@@ -27,7 +28,7 @@ export default function Settings() {
         />
       )}
 
-      <div style={{ background: 'transparent', border: '1px solid #1A1A1A', overflow: 'hidden' }}>
+      <div style={{ background: 'transparent', border: '1px solid #1A1A1A', overflow: 'hidden', boxShadow: '4px 4px 0px 0px #1A1A1A' }}>
 
         {/* Header */}
         <div style={{
@@ -35,19 +36,21 @@ export default function Settings() {
           display: 'flex', alignItems: 'center', justifyContent: 'space-between',
         }}>
           <div>
-            <div style={{ fontSize: 14, fontWeight: 600, color: '#1A1A1A' }}>Entitlements</div>
-            <div style={{ fontSize: 14, color: '#5A574E', marginTop: 2 }}>Adjust entitlement, carry-forward, and used days</div>
+            <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, fontWeight: 700, color: '#1A1A1A', textTransform: 'uppercase', letterSpacing: '-0.01em' }}>Entitlements</div>
+            <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, color: '#5A574E', marginTop: 4 }}>Adjust entitlement, carry-forward, and used days</div>
           </div>
           {locked && (
             <button onClick={() => setShowPin(true)} style={{
               display: 'inline-flex', alignItems: 'center', gap: 7,
               padding: '7px 16px', borderRadius: 9999,
-              border: '1px solid rgba(26,26,26,0.2)', background: 'transparent',
-              fontSize: 12, fontWeight: 500, color: '#5A574E', cursor: 'pointer',
-              transition: 'border-color 0.2s, color 0.2s',
+              border: '1px solid #1A1A1A', background: 'transparent',
+              fontFamily: "'JetBrains Mono', monospace",
+              fontSize: 11, fontWeight: 500, color: '#1A1A1A', cursor: 'pointer',
+              boxShadow: '2px 2px 0px 0px #1A1A1A',
+              transition: 'box-shadow 0.15s, transform 0.15s',
             }}
-              onMouseEnter={e => { e.currentTarget.style.borderColor = '#1A1A1A'; e.currentTarget.style.color = '#1A1A1A'; }}
-              onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(26,26,26,0.2)'; e.currentTarget.style.color = '#5A574E'; }}
+              onMouseEnter={e => { e.currentTarget.style.boxShadow = '0px 0px 0px 0px #1A1A1A'; e.currentTarget.style.transform = 'translate(2px,2px)'; }}
+              onMouseLeave={e => { e.currentTarget.style.boxShadow = '2px 2px 0px 0px #1A1A1A'; e.currentTarget.style.transform = 'translate(0,0)'; }}
             >
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <rect x="3" y="11" width="18" height="11" rx="0"/>
@@ -63,8 +66,9 @@ export default function Settings() {
           display: 'grid', gridTemplateColumns: '1fr 100px 100px 100px 100px',
           padding: '10px 24px',
           background: 'transparent', borderBottom: '1px solid rgba(26,26,26,0.12)',
-          fontSize: 12, fontWeight: 600, letterSpacing: '0.08em',
-          textTransform: 'uppercase', color: '#5A574E', gap: 10,
+          fontFamily: "'JetBrains Mono', monospace",
+          fontSize: 10, fontWeight: 600, letterSpacing: '0.08em',
+          textTransform: 'uppercase', color: '#9A9690', gap: 10,
         }}>
           <span>Type</span>
           <span style={{ textAlign: 'center' }}>Entitlement</span>
@@ -81,8 +85,9 @@ export default function Settings() {
               padding: '14px 24px', gap: 10, alignItems: 'center',
               borderBottom: idx < TYPES.length - 1 ? '1px solid rgba(26,26,26,0.1)' : 'none',
             }}>
-              <div>
-                <div style={{ fontSize: 14, fontWeight: 500, color: '#1A1A1A' }}>{s.label}</div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <div style={{ width: 8, height: 8, borderRadius: '50%', background: s.color, flexShrink: 0 }}/>
+                <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, fontWeight: 600, color: '#1A1A1A' }}>{s.label}</div>
               </div>
               <input
                 type="number" min="0" step="1"
@@ -106,8 +111,10 @@ export default function Settings() {
                 style={inputStyle()}
               />
               <div style={{
-                textAlign: 'center', fontSize: 14, fontWeight: 500,
-                color: '#1A1A1A', fontFamily: "'Bitter', Georgia, serif",
+                textAlign: 'center',
+                fontFamily: "'Inter', sans-serif",
+                fontSize: 16, fontWeight: 700, letterSpacing: '-0.02em',
+                color: '#1A1A1A',
               }}>
                 {fmt(remaining(t))}
               </div>

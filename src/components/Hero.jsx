@@ -49,6 +49,8 @@ export default function Hero() {
     offset: ['start start', 'end start'],
   });
 
+  const scrollHintO = useTransform(scrollYProgress, [0, 0.08], [1, 0]);
+
   // Paperclip — left side → drift left + up
   const pcX  = useTransform(scrollYProgress, [0, 1], [0, -380]);
   const pcSY = useTransform(scrollYProgress, [0, 1], [0, -70]);
@@ -82,7 +84,7 @@ export default function Hero() {
       display: 'flex', flexDirection: 'column',
       alignItems: 'center', justifyContent: 'center',
       overflow: 'hidden', padding: '80px 20px 60px',
-      background: '#FAF8F4',
+      background: '#F4F1EB',
       borderBottom: '1px solid #1A1A1A',
     }}>
 
@@ -165,11 +167,11 @@ export default function Hero() {
 
         {/* Title */}
         <h1 style={{
-          fontFamily: "'Bitter', Georgia, serif",
+          fontFamily: "'Inter', -apple-system, sans-serif",
           fontSize: 'clamp(42px,7vw,88px)',
-          fontWeight: 400, lineHeight: 1.05, letterSpacing: '-0.02em', color: '#1A1A1A',
+          fontWeight: 700, lineHeight: 1.0, letterSpacing: '-0.03em', color: '#1A1A1A',
           display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.05em',
-          overflow: 'hidden',
+          overflow: 'hidden', textTransform: 'uppercase',
         }}>
           {[
             { words: ['Track', 'every'], delay: 0.1 },
@@ -184,7 +186,7 @@ export default function Hero() {
                 {line.words.map((word, wi) => (
                   <span key={wi} style={{
                     display: 'inline-block',
-                    color: line.accent ? '#C89510' : '#1A1A1A',
+                    color: line.accent ? '#EA4313' : '#1A1A1A',
                     opacity: 0,
                     animation: `fadeUp 0.6s cubic-bezier(0.16,1,0.3,1) ${line.delay + wi * 0.08}s forwards`,
                     marginRight: wi < line.words.length - 1 ? '0.25em' : 0,
@@ -196,7 +198,7 @@ export default function Hero() {
         </h1>
 
         {/* Sub */}
-        <FadeUp delay={0.7} style={{ fontSize: 15, lineHeight: 1.65, color: '#5A574E', maxWidth: 480 }}>
+        <FadeUp delay={0.7} style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, lineHeight: 1.75, color: '#5A574E', maxWidth: 480 }}>
           <p style={{ margin: 0 }}>
             A personal leave dashboard for Muhidul Hasan. Monitor annual, casual, and sick leave in real time. Import directly from Gmail. Never lose track of your leave balance again.
           </p>
@@ -207,13 +209,15 @@ export default function Hero() {
           <a href="#dashboard" style={{
             display: 'inline-flex', alignItems: 'center', gap: 8,
             padding: '12px 28px', borderRadius: 9999,
-            background: '#1A1A1A', color: '#fff',
-            fontSize: 14, fontWeight: 500, textDecoration: 'none',
-            letterSpacing: '0.02em',
-            transition: 'opacity 0.2s, transform 0.2s',
+            background: '#1A3B5C', color: '#fff',
+            fontSize: 13, fontWeight: 600, textDecoration: 'none',
+            letterSpacing: '0.04em', fontFamily: "'JetBrains Mono', monospace",
+            border: '1px solid #1A1A1A',
+            boxShadow: '4px 4px 0px 0px #1A1A1A',
+            transition: 'box-shadow 0.15s, transform 0.15s',
           }}
-            onMouseEnter={e => { e.currentTarget.style.opacity = '0.8'; e.currentTarget.style.transform = 'translateY(-2px)'; }}
-            onMouseLeave={e => { e.currentTarget.style.opacity = '1'; e.currentTarget.style.transform = 'translateY(0)'; }}
+            onMouseEnter={e => { e.currentTarget.style.boxShadow = '2px 2px 0px 0px #1A1A1A'; e.currentTarget.style.transform = 'translate(2px,2px)'; }}
+            onMouseLeave={e => { e.currentTarget.style.boxShadow = '4px 4px 0px 0px #1A1A1A'; e.currentTarget.style.transform = 'translate(0,0)'; }}
           >
             View Dashboard
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -228,6 +232,7 @@ export default function Hero() {
             display: 'grid',
             gridTemplateColumns: isMobile ? '1fr 1fr' : 'repeat(3,1fr)',
             gap: 0, border: '1px solid #1A1A1A',
+            boxShadow: '4px 4px 0px 0px #1A1A1A',
           }}>
             {[
               { val: animR, lbl: 'Days remaining' },
@@ -241,8 +246,8 @@ export default function Hero() {
                 borderTop: isMobile && i === 2 ? '1px solid #1A1A1A' : 'none',
                 gridColumn: isMobile && i === 2 ? '1 / -1' : 'auto',
               }}>
-                <div style={{ fontFamily: "'Bitter', Georgia, serif", fontSize: 32, fontWeight: 400, letterSpacing: '-0.02em', color: '#1A1A1A' }}>{item.val}</div>
-                <div style={{ fontSize: 12, color: '#5A574E', marginTop: 4, letterSpacing: '0.08em', textTransform: 'uppercase' }}>{item.lbl}</div>
+                <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 32, fontWeight: 700, letterSpacing: '-0.03em', color: '#1A1A1A' }}>{item.val}</div>
+                <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, color: '#5A574E', marginTop: 4, letterSpacing: '0.06em', textTransform: 'uppercase' }}>{item.lbl}</div>
               </div>
             ))}
           </div>
@@ -250,21 +255,18 @@ export default function Hero() {
       </motion.div>
 
       {/* Scroll hint */}
-      <FadeUp delay={1.4} style={{ position: 'absolute', bottom: 32, left: '50%', transform: 'translateX(-50%)', zIndex: 2 }}>
+      <motion.div style={{ position: 'absolute', bottom: 32, left: '50%', x: '-50%', zIndex: 2, opacity: scrollHintO, pointerEvents: 'none' }}>
         <a href="#dashboard" style={{
           display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8,
-          color: '#5A574E', fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase',
-          textDecoration: 'none',
+          color: '#5A574E', textDecoration: 'none', pointerEvents: 'auto',
+          opacity: 0, animation: 'fadeUp 0.7s cubic-bezier(0.16,1,0.3,1) 1.4s forwards',
         }}>
-          scroll
-          <div style={{
-            width: 14, height: 14,
-            borderRight: '1px solid #5A574E', borderBottom: '1px solid #5A574E',
-            transform: 'rotate(45deg)',
-            animation: 'bounce 2s ease infinite',
-          }}/>
+          <svg width="26" height="40" viewBox="0 0 26 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="1" width="24" height="38" rx="12" stroke="#5A574E" strokeWidth="1.5"/>
+            <rect x="12" y="7" width="2" height="7" rx="1" fill="#5A574E" style={{ animation: 'scrollDot 1.6s ease infinite' }}/>
+          </svg>
         </a>
-      </FadeUp>
+      </motion.div>
     </section>
   );
 }

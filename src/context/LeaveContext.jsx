@@ -3,9 +3,9 @@ import { createContext, useContext, useState, useCallback, useEffect } from 'rea
 const LeaveContext = createContext(null);
 
 const INITIAL = {
-  annual: { label: 'Annual leave', color: '#E8C547', entitlement: 22, carry: 0, used: 4 },
-  casual: { label: 'Casual leave', color: '#3A7D44', entitlement: 15, carry: 0, used: 10 },
-  sick:   { label: 'Sick leave',   color: '#C89510', entitlement: 14, carry: 0, used: 6  },
+  annual: { label: 'Annual leave', color: '#1A3B5C', entitlement: 22, carry: 0, used: 4 },
+  casual: { label: 'Casual leave', color: '#2B6B6B', entitlement: 15, carry: 0, used: 10 },
+  sick:   { label: 'Sick leave',   color: '#EA4313', entitlement: 14, carry: 0, used: 6  },
 };
 
 function load(key, fallback) {

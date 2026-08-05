@@ -41,18 +41,20 @@ export default function GmailPanel({ textareaRef }) {
         />
       )}
 
-      <div style={{ background: 'transparent', border: '1px solid #1A1A1A', overflow: 'hidden' }}>
+      <div style={{ background: 'transparent', border: '1px solid #1A1A1A', overflow: 'hidden', boxShadow: '4px 4px 0px 0px #1A1A1A' }}>
         <div style={{ padding: '16px 24px' }}>
           {/* Email chip */}
           <div style={{
             display: 'inline-flex', alignItems: 'center', gap: 6,
             padding: '5px 12px', borderRadius: 9999,
-            border: '1px solid rgba(26,26,26,0.2)',
+            border: '1px solid #1A1A1A',
             background: 'transparent',
-            fontSize: 14, color: '#5A574E', fontFamily: 'monospace',
+            fontFamily: "'JetBrains Mono', monospace",
+            fontSize: 12, color: '#1A1A1A',
             marginBottom: 14,
+            boxShadow: '2px 2px 0px 0px #1A1A1A',
           }}>
-            <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#C89510', display: 'inline-block' }}/>
+            <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#1A3B5C', display: 'inline-block' }}/>
             Muhidul.hasan@pathao.com
           </div>
 
@@ -62,28 +64,31 @@ export default function GmailPanel({ textareaRef }) {
             placeholder="Paste your leave email body here..."
           />
 
-          <p style={{ fontSize: 14, color: '#5A574E', marginBottom: 12, lineHeight: 1.55 }}>
+          <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, color: '#5A574E', marginBottom: 12, lineHeight: 1.65 }}>
             Detects leave type (annual / casual / sick) and number of days automatically.
           </p>
 
           <button onClick={handleImport} style={{
             display: 'inline-flex', alignItems: 'center', gap: 8,
             padding: '12px 28px', borderRadius: 9999,
-            background: '#1A1A1A', color: '#fff', border: 'none',
-            fontSize: 13, fontWeight: 500, cursor: 'pointer',
-            letterSpacing: '0.02em',
-            transition: 'opacity 0.2s, transform 0.2s',
+            background: '#1A3B5C', color: '#fff', border: '1px solid #1A1A1A',
+            fontFamily: "'JetBrains Mono', monospace",
+            fontSize: 12, fontWeight: 500, cursor: 'pointer',
+            letterSpacing: '0.04em',
+            boxShadow: '3px 3px 0px 0px #1A1A1A',
+            transition: 'box-shadow 0.15s, transform 0.15s',
           }}
-            onMouseEnter={e => { e.currentTarget.style.opacity = '0.8'; e.currentTarget.style.transform = 'translateY(-2px)'; }}
-            onMouseLeave={e => { e.currentTarget.style.opacity = '1'; e.currentTarget.style.transform = 'translateY(0)'; }}
+            onMouseEnter={e => { e.currentTarget.style.boxShadow = '1px 1px 0px 0px #1A1A1A'; e.currentTarget.style.transform = 'translate(2px,2px)'; }}
+            onMouseLeave={e => { e.currentTarget.style.boxShadow = '3px 3px 0px 0px #1A1A1A'; e.currentTarget.style.transform = 'translate(0,0)'; }}
           >Detect &amp; import leave →</button>
 
           {result && (
             <div style={{
               marginTop: 10, padding: '10px 14px',
-              background: 'rgba(58,125,68,0.08)',
-              border: '1px solid rgba(58,125,68,0.25)',
-              fontSize: 14, color: '#3A7D44',
+              background: 'rgba(43,107,107,0.08)',
+              border: '1px solid rgba(43,107,107,0.3)',
+              fontFamily: "'JetBrains Mono', monospace",
+              fontSize: 12, color: '#2B6B6B',
             }}>{result}</div>
           )}
         </div>
